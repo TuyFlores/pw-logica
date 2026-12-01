@@ -1,14 +1,6 @@
-frase = input("Digite uma frase: ")
+def dobro(numero):
+    return numero * 2
 
-palavras = frase.lower().split()
-contagem = {}
-
-for palavras in palavras:
-    if palavras in contagem:
-        contagem[palavras] += 1
-
-    else:
-        contagem[palavras] = 1
-
-for palavras, quatidade in contagem.intens():
-    print(f"{palavras}: {quatidade}")
+resultado = dobro(5)
+print(f"O dobro de 5 é {resultado}")
+print(f"O dobro de 10 é {dobro(10)}")
