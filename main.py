@@ -1,23 +1,14 @@
-while True :
-    print ("__Calculadora__\n"
-    "1 - Somar \n"
-    "2 - Subtrait \n"
-    "3 - Multiplicar \n"
-    "4 - Sair \n")
-    opcao = int(input("Escolha uma opção:"))
-    if opcao == 4:
-        print("Encerramos calculadora...")
-        break
-    if opcao == 1:
-        print("Você escolheu somar")
-        break
-    elif opcao == 2:
-        print("Você escolheu subtrair")
-        break
-    elif opcao == 3:
-        print("Você escolheu Multiplicar")
-        break
-    
+frase = input("Digite uma frase: ")
+
+palavras = frase.lower().split()
+contagem = {}
+
+for palavras in palavras:
+    if palavras in contagem:
+        contagem[palavras] += 1
+
     else:
-        print("Opção Invalida!")
-    
+        contagem[palavras] = 1
+
+for palavras, quatidade in contagem.intens():
+    print(f"{palavras}: {quatidade}")
