@@ -1,20 +1,21 @@
-alunos = {}
+agenda = {}
 
-def cadastrar (nome, nota):
-    alunos[nome] = nota
+agenda["Ana"]       = "51 99999-1111"
+agenda["Bruno"]     = "51 98888-2222"
+agenda["Carla"]     = "51 97777-3333"
 
-def buscar(nome):
-    return alunos.get(nome)
+print("Telefone de Ana", agenda["Ana"])
+print("Telefone de Diego:", agenda.get("Diego", "Não cadastrado"))
 
-def media_geral():
-    if len(alunos) == 0:
-        return None
-    return sum(alunos.value()) / len(alunos)
+agenda["Bruno"] = "51 96666-4444"
 
-cadastrar("Ana", 8.5)
-cadastrar("Bruno", 6.0)
-cadastrar("Carla", 9.2)
+del agenda["Carla"]
 
-print(f"Nota da Ana: {buscar('Ana')}")
-print(f"Nota do Diego: {buscar('Diego')}")
-print(f"Media geral: {media_geral():.2f}")
+print("\n===== AGENDA =====")
+for nome, telefone in agenda.items():
+    print(f"{nome}: {telefone}")
+
+print(f"\nTotal de contatos: {len(agenda)}")
+
+if "Ana" in agenda:
+    print("Ana está na agenda.")
